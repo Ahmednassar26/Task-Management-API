@@ -1,6 +1,6 @@
 # Task Management API
 
-A simple RESTful API for managing tasks, built with Go (Golang).
+A RESTful API for managing tasks, built with Go (Golang).
 
 ## Technologies Used
 
@@ -11,12 +11,13 @@ A simple RESTful API for managing tasks, built with Go (Golang).
 
 ## Features
 
-- Create a new task
+- Create a task
 - Get all tasks
 - Get a task by ID
-- Update an existing task
+- Update a task
 - Delete a task
-- Basic error handling
+- Basic input validation
+- Error handling
 
 ## Project Structure
 
@@ -27,7 +28,8 @@ task-management-api/
 ├── models/
 │   └── task.go
 ├── handlers/
-│   └── task.go
+│   ├── task.go
+│   └── task_test.go
 └── routes/
     └── task.go
 ```
@@ -62,16 +64,24 @@ Run the application:
 go run .
 ```
 
-The API will run on:
+The API runs on:
 
 ```text
 http://localhost:8080
 ```
 
+## Running Tests
+
+Run the following command:
+
+```bash
+go test ./...
+```
+
 ## Note
 
-Tasks are currently stored in memory. Data will be lost when the server restarts.
+Tasks are stored in memory and will be lost when the server restarts.
 
 ## About
 
-This project is part of my journey in learning Go backend development. More features will be added as the project develops.
+This is a practice project built to develop my Go backend development skills.
