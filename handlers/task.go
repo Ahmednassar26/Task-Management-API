@@ -9,7 +9,7 @@ import (
 	"github.com/Ahmednassar26/task-management-api/models"
 )
 
-var tasks []models.Task
+var tasks = []models.Task{}
 var nextID = 1
 
 func GetTasks(w http.ResponseWriter, r *http.Request) {
@@ -20,9 +20,13 @@ func GetTasks(w http.ResponseWriter, r *http.Request) {
 func CreateTask(w http.ResponseWriter, r *http.Request) {
 	var task models.Task
 
-	err := json.NewDecoder(r.Body).Decode(&task)
-	if err != nil {
+	if err := json.NewDecoder(r.Body).Decode(&task); err != nil {
 		http.Error(w, "Invalid request body", http.StatusBadRequest)
+		return
+	}
+
+	if strings.TrimSpace(task.Title) == "" {
+		http.Error(w, "Task title is required", http.StatusBadRequest)
 		return
 	}
 
@@ -37,9 +41,7 @@ func CreateTask(w http.ResponseWriter, r *http.Request) {
 }
 
 func GetTaskByID(w http.ResponseWriter, r *http.Request) {
-	idStr := strings.TrimPrefix(r.URL.Path, "/tasks/")
-
-	id, err := strconv.Atoi(idStr)
+	id, err := getTaskID(r)
 	if err != nil {
 		http.Error(w, "Invalid task ID", http.StatusBadRequest)
 		return
@@ -57,9 +59,7 @@ func GetTaskByID(w http.ResponseWriter, r *http.Request) {
 }
 
 func UpdateTask(w http.ResponseWriter, r *http.Request) {
-	idStr := strings.TrimPrefix(r.URL.Path, "/tasks/")
-
-	id, err := strconv.Atoi(idStr)
+	id, err := getTaskID(r)
 	if err != nil {
 		http.Error(w, "Invalid task ID", http.StatusBadRequest)
 		return
@@ -67,9 +67,13 @@ func UpdateTask(w http.ResponseWriter, r *http.Request) {
 
 	var updatedTask models.Task
 
-	err = json.NewDecoder(r.Body).Decode(&updatedTask)
-	if err != nil {
+	if err := json.NewDecoder(r.Body).Decode(&updatedTask); err != nil {
 		http.Error(w, "Invalid request body", http.StatusBadRequest)
+		return
+	}
+
+	if strings.TrimSpace(updatedTask.Title) == "" {
+		http.Error(w, "Task title is required", http.StatusBadRequest)
 		return
 	}
 
@@ -88,9 +92,7 @@ func UpdateTask(w http.ResponseWriter, r *http.Request) {
 }
 
 func DeleteTask(w http.ResponseWriter, r *http.Request) {
-	idStr := strings.TrimPrefix(r.URL.Path, "/tasks/")
-
-	id, err := strconv.Atoi(idStr)
+	id, err := getTaskID(r)
 	if err != nil {
 		http.Error(w, "Invalid task ID", http.StatusBadRequest)
 		return
@@ -105,4 +107,15 @@ func DeleteTask(w http.ResponseWriter, r *http.Request) {
 	}
 
 	http.Error(w, "Task not found", http.StatusNotFound)
+}
+
+func getTaskID(r *http.Request) (int, error) {
+	idStr := strings.TrimPrefix(r.URL.Path, "/tasks/")
+
+	id, err := strconv.Atoi(idStr)
+	if err != nil || id <= 0 {
+		return 0, http.ErrNoCookie
+	}
+
+	return id, nil
 }

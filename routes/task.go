@@ -22,7 +22,9 @@ func RegisterTaskRoutes() {
 	})
 
 	http.HandleFunc("/tasks/", func(w http.ResponseWriter, r *http.Request) {
-		if strings.TrimPrefix(r.URL.Path, "/tasks/") == "" {
+		id := strings.TrimPrefix(r.URL.Path, "/tasks/")
+
+		if id == "" || strings.Contains(id, "/") {
 			http.NotFound(w, r)
 			return
 		}

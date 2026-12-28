@@ -1,8 +1,8 @@
 package models
 
 type Task struct {
-	ID          int
-	Title       string
-	Description string
-	Completed   bool
+	ID          int    `json:"id"`
+	Title       string `json:"title"`
+	Description string `json:"description"`
+	Completed   bool   `json:"completed"`
 }

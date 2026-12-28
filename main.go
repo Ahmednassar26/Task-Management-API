@@ -1,7 +1,7 @@
 package main
 
 import (
-	"fmt"
+	"log"
 	"net/http"
 
 	"github.com/Ahmednassar26/task-management-api/routes"
@@ -10,7 +10,10 @@ import (
 func main() {
 	routes.RegisterTaskRoutes()
 
-	fmt.Println("Task Management API is running on port 8080")
+	log.Println("Task Management API is running on port 8080")
 
-	http.ListenAndServe(":8080", nil)
+	err := http.ListenAndServe(":8080", nil)
+	if err != nil {
+		log.Fatal("Server failed to start: ", err)
+	}
 }
