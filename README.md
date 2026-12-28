@@ -1,34 +1,56 @@
 # Task Management API
 
-A beginner-friendly REST API project built with Go (Golang) and PostgreSQL.
+A REST API for managing tasks, built with Go (Golang).
 
-## Project Status
+## Technologies Used
 
-Work in progress.
-
-## Planned Features
-
-- Create a task
-- List all tasks
-- Get a task by ID
-- Update a task
-- Delete a task
-- Update task status
-
-## Planned Technologies
-
-- Go (Golang)
+- Go
+- REST APIs
 - PostgreSQL
-- RESTful APIs
 
-## Getting Started
+## Features
 
-Setup instructions will be added as the project is implemented.
+- Basic HTTP server
+- Welcome endpoint
 
-## Learning Goals
+## Project Structure
 
-- Practice Go fundamentals
-- Build REST API endpoints
-- Work with a relational database
-- Organize a backend project
-- Use Git and GitHub
+```text
+task-management-api/
+├── main.go
+├── go.mod
+├── models/
+├── handlers/
+├── routes/
+└── database/
+```
+
+## How to Run
+
+Clone the repository:
+
+```bash
+git clone https://github.com/Ahmednassar26/Task-Management-API.git
+```
+
+Go to the project directory:
+
+```bash
+cd Task-Management-API
+```
+
+Run the application:
+
+```bash
+go run .
+```
+
+Open the following URL in your browser:
+
+```text
+http://localhost:8080
+```
+
+## About
+
+This project is part of my practice in Go backend development. I will add more features as I continue working on it.
