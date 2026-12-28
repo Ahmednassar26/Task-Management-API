@@ -3,14 +3,14 @@ package main
 import (
 	"fmt"
 	"net/http"
+
+	"github.com/Ahmednassar26/task-management-api/routes"
 )
 
 func main() {
-	fmt.Println("Task Management API is running...")
+	routes.RegisterTaskRoutes()
 
-	http.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
-		fmt.Fprintln(w, "Welcome to Task Management API!")
-	})
+	fmt.Println("Task Management API is running on port 8080")
 
 	http.ListenAndServe(":8080", nil)
 }
